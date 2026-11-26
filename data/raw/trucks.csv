@@ -1,0 +1,13 @@
+truck_id,plate,device_id,contractor,tare_t,driver_nickname
+T001,NP 125 MP,GPS-81482,Khumalo Haulage,18.2,Sipho
+T002,NP 204 MP,GPS-13905,Khumalo Haulage,17.3,Sipho
+T003,NP 214 MP,GPS-83563,Mpumalanga Bulk Carriers,18.5,Zweli
+T004,NP 242 MP,GPS-38893,Ndlovu Logistics,18.2,Sipho
+T005,NP 328 MP,GPS-30926,Ndlovu Logistics,17.6,Bra J
+T006,NP 350 MP,GPS-38221,Sibanye Transport,17.0,Zweli
+T007,NP 381 MP,GPS-22676,Sibanye Transport,18.8,Mandla
+T008,NP 754 MP,GPS-15695,Ndlovu Logistics,18.1,Zweli
+T009,NP 792 MP,GPS-20328,Sibanye Transport,18.8,Oupa
+T010,NP 854 MP,GPS-85674,Mpumalanga Bulk Carriers,18.5,Sipho
+T011,NP 858 MP,GPS-96673,Mpumalanga Bulk Carriers,18.7,Themba
+T012,NP 859 MP,GPS-40512,Khumalo Haulage,17.7,Big T

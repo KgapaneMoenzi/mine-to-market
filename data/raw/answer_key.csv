@@ -1,0 +1,67 @@
+load_ref,ticket_no,fault_type,detail
+L-20034,W-88034,late_ticket,received 2026-11-02 15:42
+L-20045,W-88045,late_ticket,received 2026-11-03 02:57
+L-20047,W-88047,under_declared,plant received 32.35 t vs weighbridge 33.95 t
+L-20048,W-88048,under_declared,plant received 31.5 t vs weighbridge 33.32 t
+L-20049,W-88049,under_declared,plant received 30.09 t vs weighbridge 32.33 t
+L-20050,W-88050,under_declared,plant received 30.27 t vs weighbridge 32.31 t
+L-20051,W-88051,under_declared,plant received 30.31 t vs weighbridge 32.64 t
+L-20054,W-88054,late_ticket,received 2026-11-02 22:43
+L-20063,,overloaded,net 37.19 t above 36 t limit
+L-20084,W-88085,duplicate_ticket,copy of W-88084
+L-20088,W-88089,plate_typo,'NP 381 MP' recorded as 'NP381MP'
+L-20099,W-88101,duplicate_ticket,copy of W-88100
+L-20103,,overloaded,net 38.21 t above 36 t limit
+L-20105,W-88107,under_declared,plant received 30.46 t vs weighbridge 32.76 t
+L-20106,W-88108,under_declared,plant received 32.4 t vs weighbridge 34.21 t
+L-20107,W-88109,under_declared,plant received 31.52 t vs weighbridge 33.55 t
+L-20108,W-88110,plate_typo,'NP 858 MP' recorded as 'np 858 mp'
+L-20109,W-88111,under_declared,plant received 32.13 t vs weighbridge 34.25 t
+L-20110,W-88112,under_declared,plant received 31.5 t vs weighbridge 33.15 t
+L-20115,W-88117,plate_typo,'NP 125 MP' recorded as 'NP 125 NP'
+L-20125,W-88127,plate_typo,'NP 214 MP' recorded as 'np 214 mp'
+L-20137,W-88139,missing_trip,"truck T005 stopped off route, no plant receipt"
+L-20159,W-88161,plate_typo,'NP 854 MP' recorded as 'NP854MP'
+L-20162,W-88164,under_declared,plant received 30.3 t vs weighbridge 31.93 t
+L-20164,W-88167,duplicate_ticket,copy of W-88166
+L-20164,W-88166,under_declared,plant received 32.84 t vs weighbridge 34.99 t
+L-20165,W-88168,under_declared,plant received 32.62 t vs weighbridge 34.42 t
+L-20167,,overloaded,net 36.72 t above 36 t limit
+L-20167,W-88170,plate_typo,'NP 859 MP' recorded as 'NP B59 MP'
+L-20168,,overloaded,net 37.65 t above 36 t limit
+L-20176,W-88179,plate_typo,'NP 125 MP' recorded as 'NP 125 NP'
+L-20177,,overloaded,net 37.61 t above 36 t limit
+L-20179,W-88182,plate_typo,'NP 204 MP' recorded as 'MP 204 MP'
+L-20182,W-88186,duplicate_ticket,copy of W-88185
+L-20195,W-88199,plate_typo,'NP 328 MP' recorded as 'NP 32B MP'
+L-20199,W-88203,late_ticket,received 2026-11-05 21:29
+L-20199,W-88204,duplicate_ticket,copy of W-88203
+L-20212,W-88217,plate_typo,'NP 754 MP' recorded as 'np 754 mp'
+L-20217,W-88222,plate_typo,'NP 854 MP' recorded as 'NP854MP'
+L-20223,W-88228,under_declared,plant received 31.38 t vs weighbridge 33.27 t
+L-20224,W-88229,under_declared,plant received 30.06 t vs weighbridge 32.14 t
+L-20225,W-88230,under_declared,plant received 33.01 t vs weighbridge 34.89 t
+L-20226,W-88231,under_declared,plant received 31.36 t vs weighbridge 33.5 t
+L-20243,W-88248,missing_trip,"truck T003 stopped off route, no plant receipt"
+L-20248,W-88253,plate_typo,'NP 242 MP' recorded as 'NP 242 MP'
+L-20248,W-88254,duplicate_ticket,copy of W-88253
+L-20251,,overloaded,net 36.57 t above 36 t limit
+L-20267,,overloaded,net 37.83 t above 36 t limit
+L-20272,W-88278,plate_typo,'NP 792 MP' recorded as 'NP 792 MP'
+L-20275,W-88281,plate_typo,'NP 854 MP' recorded as 'NP 854 NP'
+L-20283,W-88289,under_declared,plant received 30.96 t vs weighbridge 32.69 t
+L-20306,W-88313,duplicate_ticket,copy of W-88312
+L-20326,W-88333,plate_typo,'NP 754 MP' recorded as 'NP 754 MP'
+L-20343,W-88350,under_declared,plant received 30.82 t vs weighbridge 33.09 t
+L-20344,W-88351,under_declared,plant received 30.3 t vs weighbridge 32.32 t
+L-20345,W-88352,under_declared,plant received 29.7 t vs weighbridge 32.02 t
+L-20346,W-88353,under_declared,plant received 28.51 t vs weighbridge 30.73 t
+L-20347,W-88354,under_declared,plant received 32.04 t vs weighbridge 34.14 t
+L-20354,W-88362,duplicate_ticket,copy of W-88361
+L-20356,W-88364,plate_typo,'NP 125 MP' recorded as 'NP 125 NP'
+L-20396,W-88405,duplicate_ticket,copy of W-88404
+L-20403,W-88412,plate_typo,'NP 854 MP' recorded as 'NP B54 MP'
+L-20406,W-88415,under_declared,plant received 30.95 t vs weighbridge 33.21 t
+L-20407,W-88416,late_ticket,received 2026-11-09 00:05
+,,fuel_anomaly,truck T006 uses about 35% more fuel per trip than the fleet
+,,under_declaring_truck,truck T011 receives about 2 t less at the plant on most trips
