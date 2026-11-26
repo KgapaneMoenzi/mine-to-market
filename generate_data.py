@@ -117,7 +117,8 @@ def main():
                 recorded_plate = tr["plate"]
                 if rng.random() < 0.04:
                     recorded_plate = typo(tr["plate"], rng)
-                    answer.append((load_id, tno, "plate_typo", f"'{tr['plate']}' recorded as '{recorded_plate}'"))
+                    if recorded_plate != tr["plate"]:   # only log typos that actually changed the plate
+                        answer.append((load_id, tno, "plate_typo", f"'{tr['plate']}' recorded as '{recorded_plate}'"))
                 received_at = wb_time + timedelta(minutes=rng.randint(1, 4))
                 if rng.random() < 0.03:
                     received_at = wb_time + timedelta(hours=rng.randint(4, 20))
