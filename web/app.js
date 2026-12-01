@@ -338,3 +338,17 @@
   }
   go();
 })();
+
+// Always-visible Log out button (top-right of every dashboard page)
+(function () {
+  if (document.body.getAttribute('data-page') === null) return; // dashboard pages only
+  var b = document.createElement('button');
+  b.textContent = 'Log out';
+  b.setAttribute('type', 'button');
+  b.style.cssText = 'position:fixed;top:14px;right:18px;z-index:9999;padding:9px 16px;border:0;border-radius:10px;' +
+    'background:#f27b0c;color:#fff;font:700 13.5px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)';
+  b.onclick = function () {
+    fetch('/api/logout', { method: 'POST' }).finally(function () { location.href = 'login.html'; });
+  };
+  document.body.appendChild(b);
+})();
