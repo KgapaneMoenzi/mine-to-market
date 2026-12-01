@@ -339,16 +339,58 @@
   go();
 })();
 
-// Always-visible Log out button (top-right of every dashboard page)
+// Chart animations: bars grow, donut draws, sparklines draw, progress bars slide in
 (function () {
-  if (document.body.getAttribute('data-page') === null) return; // dashboard pages only
-  var b = document.createElement('button');
-  b.textContent = 'Log out';
-  b.setAttribute('type', 'button');
-  b.style.cssText = 'position:fixed;top:14px;right:18px;z-index:9999;padding:9px 16px;border:0;border-radius:10px;' +
-    'background:#f27b0c;color:#fff;font:700 13.5px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)';
-  b.onclick = function () {
-    fetch('/api/logout', { method: 'POST' }).finally(function () { location.href = 'login.html'; });
-  };
-  document.body.appendChild(b);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var EASE = 'cubic-bezier(.22,1,.36,1)';
+
+  function play(root) {
+    // 1. SVG bar chart (weighbridge vs plant)
+    root.querySelectorAll('svg.chart rect[rx]:not([data-anim])').forEach(function (r, i) {
+      r.setAttribute('data-anim', 1);
+      r.style.transformBox = 'fill-box';
+      r.style.transformOrigin = '50% 100%';
+      r.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 1000, delay: 150 + i * 150, easing: EASE, fill: 'backwards' });
+    });
+
+    // 2. Donut segments draw one after another
+    var seg = 0;
+    root.querySelectorAll('.donutrow svg circle[stroke-dasharray]:not([data-anim])').forEach(function (c) {
+      c.setAttribute('data-anim', 1);
+      var to = c.getAttribute('stroke-dasharray'), len = parseFloat(to) || 0, total = 2 * Math.PI * 62;
+      c.animate([{ strokeDasharray: '0 ' + total }, { strokeDasharray: to }], { duration: 900, delay: 200 + seg * 350, easing: EASE, fill: 'backwards' });
+      seg++;
+    });
+
+    // 3. Sparklines in the KPI cards draw left to right
+    root.querySelectorAll('svg.spark:not([data-anim])').forEach(function (s, i) {
+      s.setAttribute('data-anim', 1);
+      var line = s.querySelector('polyline'), area = s.querySelector('polygon');
+      if (line) {
+        line.setAttribute('pathLength', 1);
+        line.style.strokeDasharray = 1;
+        line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1200, delay: 250 + i * 120, easing: 'ease-out', fill: 'backwards' });
+      }
+      if (area) area.animate([{ opacity: 0 }, { opacity: 0.13 }], { duration: 900, delay: 700 + i * 120, fill: 'backwards' });
+    });
+
+    // 4. Per-day columns grow from the bottom
+    root.querySelectorAll('.cols .b:not([data-anim])').forEach(function (b, i) {
+      b.setAttribute('data-anim', 1);
+      b.style.transformOrigin = '50% 100%';
+      b.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 150 + i * 90, easing: EASE, fill: 'backwards' });
+    });
+
+    // 5. Progress bars slide in
+    root.querySelectorAll('.bar .fill:not([data-anim])').forEach(function (f, i) {
+      f.setAttribute('data-anim', 1);
+      f.style.transformOrigin = '0 50%';
+      f.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: 150 + i * 90, easing: EASE, fill: 'backwards' });
+    });
+  }
+
+  var queued = false;
+  function schedule() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; play(document); }); }
+  new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  schedule();
 })();
