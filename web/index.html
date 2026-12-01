@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine-to-Market | Load reconciliation for mines, quarries and haulage</title>
+<meta name="description" content="Mine-to-Market reconciles weighbridge tickets, GPS trips, fuel records and plant receipts so you can see exactly where tonnes go missing.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1">
+<link rel="stylesheet" href="about.css?v=1">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="index.html"><div class="logo">M</div>Mine-to-Market</a>
+  <nav class="links" aria-label="Sections"><a href="#mission">About</a><a href="#how">How it works</a><a href="#software">Software</a><a href="#roadmap">Roadmap</a><a href="#security">Security</a></nav>
+  <div class="cta"><a class="btn ghost" href="login.html">Log in</a><a class="btn primary" href="signup.html">Register your mine</a></div>
+</div></header>
+
+<main>
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+  <div class="hero-text">
+    <span class="eyebrow">Load reconciliation platform</span>
+    <h1>Every load. Every tonne. Every movement. <em style="white-space:nowrap">Accounted for.</em></h1>
+    <p class="lead">Mine-to-Market matches weighbridge tickets, GPS trips, fuel records and plant receipts for every truck, so mines, quarries and haulage contractors can see exactly where tonnes go missing.</p>
+    <div class="actions"><a class="btn primary lg" href="signup.html">Register your mine</a><a class="btn ghost lg" href="login.html">Log in</a></div>
+    <div class="note">The demo uses synthetic data. No customer data is shown on this site.</div>
+  </div>
+  <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/dashboard_preview.jpg" alt="Mine-to-Market overview dashboard showing tonnes weighed, tonnes received at the plant and ranked exceptions" width="1400" height="875"></div><small>Overview dashboard, sample data</small></div>
+</div></section>
+
+<section class="mission" id="mission"><div class="wrap">
+  <div><div class="kicker">Our mission</div><p class="big">Making every tonne <span class="o">traceable</span>, every record <span class="o">trusted</span> and every loss <span class="o">evidence-backed</span>.</p></div>
+  <div><p>Mine-to-Market started in 2026 in Mpumalanga, the heart of South Africa's coal country, from a simple observation: the weighbridge, the GPS tracker, the fuel log and the plant all record the same load, and nobody checks that they agree.</p>
+  <p>It is a working prototype, run today on synthetic data, and we are looking for the first mine, quarry or haulage contractor to pilot it.</p></div>
+</div></section>
+
+<section id="problem"><div class="wrap">
+  <div class="center"><div class="kicker">The problem</div><h2>Tonnes are recorded four times.<br>They rarely agree.</h2>
+  <p class="sub">The weighbridge, the GPS tracker, the fuel log and the plant each keep their own record, in separate systems owned by different teams. When the numbers differ, nobody can say whether it is a measurement error, a duplicate ticket, a mistyped number plate or a load that never arrived.</p></div>
+  <div class="cards">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Disconnected records</h3><p>Each system is correct on its own. Nothing ties a ticket, a trip and a receipt to the same load.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M4 9h16M4 14h16M10 9v11"/></svg></div><h3>Manual spreadsheets</h3><p>Reconciliation is done by hand at month end, so errors are found weeks after the tonnes have moved.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h3>Losses found too late</h3><p>By the time a gap is noticed, the truck, the driver and the evidence are long gone.</p></div>
+  </div>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
+  <div class="center"><div class="kicker">How it works</div><h2>From four sources to one answer</h2>
+  <p class="sub">A repeatable pipeline turns raw operational files into a reconciled load, with the evidence attached.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Collect</h3><p>Weighbridge tickets, GPS pings, fuel logs and plant receipts are brought together in one place, exactly as received.</p></div>
+    <div class="step"><h3>Clean</h3><p>Duplicate tickets are removed, number plates are corrected and late records are flagged, with a log of every fix.</p></div>
+    <div class="step"><h3>Reconcile</h3><p>Every load is matched across sources and checked against the plant geofence using GPS evidence.</p></div>
+    <div class="step"><h3>Act</h3><p>Exceptions are ranked by priority and tonnes affected, so your team reviews what matters first.</p></div>
+  </div>
+</div></section>
+
+<section id="product"><div class="wrap">
+  <div class="center"><div class="kicker">Product</div><h2>What your team gets</h2>
+  <p class="sub">One place to see where every tonne was weighed, moved and received.</p></div>
+  <div class="feats">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 7H8.5a5 5 0 0 0-5 5M4 17h11.5a5 5 0 0 0 5-5"/><path d="m17 4 3 3-3 3M7 14l-3 3 3 3"/></svg></div><h3>Load reconciliation</h3><p>Search any load and see its weighbridge ticket, plant receipt, GPS evidence and variance side by side.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Trip and geofence checks</h3><p>Rebuild each trip from GPS pings and confirm whether the truck actually reached the plant.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/></svg></div><h3>Exception detection</h3><p>Flags under-declared loads, overloaded trucks, missing trips and unusual fuel use per truck.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div><h3>Data quality log</h3><p>See how many duplicates were removed, plates corrected and tickets recorded late.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3>Daily summary</h3><p>A short end-of-day summary for managers: tonnes, variance, missing receipts and the top exception.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.3 6.5-5.3s5.9 1.8 6.5 5.3"/><circle cx="17" cy="9" r="2.7"/><path d="M17.5 14.3c2.2.2 3.6 1.7 4 4.2"/></svg></div><h3>Team access</h3><p>Each mine has its own account. Admins add staff, who can view the data.</p></div>
+  </div>
+</div></section>
+
+<section class="divider" id="software"><div class="wrap">
+  <div class="num">02</div><div class="kicker">Our software</div><h2>One platform, six modules</h2>
+  <p class="sub">Everything needed to move from raw operational files to a reconciled load, with the evidence attached.</p>
+  <div class="sub-h">Core modules</div>
+  <div class="tiles">
+    <div class="tile"><div class="tag">Core</div><h3>Load reconciliation</h3><p>Ticket, trip and receipt side by side</p></div>
+    <div class="tile o"><div class="tag">Core</div><h3>Exception detection</h3><p>Ranked by tonnes affected</p></div>
+    <div class="tile t"><div class="tag">Core</div><h3>Trip and geofence checks</h3><p>GPS proof of arrival at the plant</p></div>
+  </div>
+  <div class="sub-h">Supporting modules</div>
+  <div class="tiles">
+    <div class="tile g"><div class="tag">Support</div><h3>Data quality log</h3><p>Every fix recorded</p></div>
+    <div class="tile g"><div class="tag">Support</div><h3>Daily summary</h3><p>Manager-ready end-of-day view</p></div>
+    <div class="tile g"><div class="tag">Support</div><h3>Team access</h3><p>Per-mine accounts and roles</p></div>
+  </div>
+  <div class="coverage">
+    <div class="row"><b>Capture</b><div class="pills"><span>Weighbridge tickets</span><span>GPS pings</span><span>Fuel logs</span><span>Plant receipts</span></div></div>
+    <div class="row"><b>Clean</b><div class="pills"><span>Duplicate removal</span><span>Plate correction</span><span>Late-record flags</span></div></div>
+    <div class="row"><b>Detect</b><div class="pills"><span>Under-declared loads</span><span>Overloaded trucks</span><span>Missing trips</span><span>Fuel anomalies</span><span>Duplicate tickets</span></div></div>
+    <div class="row"><b>Share</b><div class="pills"><span>Dashboard</span><span>Daily summary</span><span>Per-mine accounts</span></div></div>
+  </div>
+</div></section>
+
+<section id="numbers"><div class="wrap">
+  <div class="center"><div class="kicker">At a glance</div><h2>Small team. Focused scope.</h2>
+  <p class="sub">Mine-to-Market is founder-led, built and maintained by one developer in Mpumalanga. That keeps the product focused and the conversation direct.</p></div>
+  <div class="stats">
+    <div class="stat"><strong>4</strong><span>source systems reconciled</span></div>
+    <div class="stat"><strong>5</strong><span>exception types detected</span></div>
+    <div class="stat"><strong>6</strong><span>product modules</span></div>
+    <div class="stat"><strong>1</strong><span>founder, answering every message</span></div>
+  </div>
+</div></section>
+
+<section id="capabilities"><div class="wrap venn-wrap">
+  <div><div class="kicker">What it takes</div><h2>Technology, process and people</h2>
+  <p class="sub">Reconciliation only works when the software, the way a site runs and the people who review exceptions line up.</p>
+  <ul class="list"><li><b>Technology:</b>&nbsp;a repeatable pipeline from raw files to reconciled loads</li><li><b>Process:</b>&nbsp;ranked exceptions and a daily summary, so review is routine</li><li><b>People:</b>&nbsp;admin and staff roles for each mine</li></ul></div>
+  <svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Venn diagram of technology, process and people overlapping">
+    <circle cx="150" cy="140" r="105" fill="#2563eb" fill-opacity=".28" stroke="#2563eb"/>
+    <circle cx="250" cy="140" r="105" fill="#f27b0c" fill-opacity=".28" stroke="#f27b0c"/>
+    <circle cx="200" cy="228" r="105" fill="#0f766e" fill-opacity=".28" stroke="#0f766e"/>
+    <g font-family="Inter,sans-serif" font-weight="700" fill="#10204a" text-anchor="middle"><text x="112" y="120" font-size="16">Technology</text><text x="290" y="120" font-size="16">Process</text><text x="200" y="300" font-size="16">People</text><text x="200" y="190" font-size="13">Trusted</text><text x="200" y="206" font-size="13">tonnes</text></g>
+  </svg>
+</div></section>
+
+<section class="alt"><div class="wrap"><div class="split">
+  <div><div class="kicker">Built for</div><h2>Operations that move material by truck</h2>
+  <p class="sub">If tonnes are weighed at one point and received at another, the gap between them is worth understanding.</p>
+  <ul class="list"><li>Coal and mineral mines moving product to a plant or stockpile</li><li>Quarries and aggregate producers selling by weight</li><li>Haulage contractors who must prove what they delivered</li></ul></div>
+  <div class="cards" style="margin:0;grid-template-columns:1fr">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20 9 8l4 7 3-4 5 9z"/><path d="M3 20h18"/></svg></div><h3>Mines</h3><p>Reconcile pit-to-plant movements and catch losses between the weighbridge and the stockpile.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/></svg></div><h3>Quarries</h3><p>Confirm that tonnes sold match tonnes weighed, load by load.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><h3>Haulage contractors</h3><p>Back every invoice with a ticket, a GPS trace and a plant receipt.</p></div>
+  </div>
+</div></div></section>
+
+<section id="security"><div class="wrap"><div class="sec">
+  <div><div class="kicker">Security and privacy</div><h2>Your mine's data stays your mine's</h2>
+  <p class="sub">Each mine has its own private account space. Other mines cannot see your loads, trips or users, and the system is built so that a request can only ever return the data of the mine that is logged in.</p></div>
+  <ul class="list" style="margin:0"><li>Separate, isolated data for every mine</li><li>Admin and staff roles, so only admins manage the team</li><li>Passwords stored as salted hashes, never in plain text</li><li>Sessions use secure, HTTP-only cookies and login attempts are rate limited</li></ul>
+</div></div></section>
+
+<section class="alt" id="roadmap"><div class="wrap">
+  <div class="center"><div class="kicker">Roadmap</div><h2>Where the product is today</h2><p class="sub">An honest view of what exists and what comes next.</p></div>
+  <div class="road">
+    <div class="rcol b"><span class="pill">Built</span><ul><li>Four-source data pipeline with raw, cleaned and gold layers</li><li>Duplicate, plate and late-record cleaning</li><li>Anomaly detection with an evaluation harness</li><li>Multi-mine accounts with admin and staff roles</li><li>Dashboards and daily summary</li></ul></div>
+    <div class="rcol n"><span class="pill">Next</span><ul><li>Upload page so a new mine can load its own files</li><li>Harder test faults and measured detection accuracy</li><li>Password reset and email verification</li><li>Report delivery by WhatsApp or email</li></ul></div>
+    <div class="rcol p"><span class="pill">Pilot</span><ul><li>Run on one real site's weighbridge, GPS, fuel and plant data</li><li>Tune detection to that site's operations</li><li>Measure tonnes recovered against the baseline</li></ul></div>
+  </div>
+</div></section>
+
+<div class="band"><div class="wrap">
+  <h2>See where your tonnes go</h2><p>Register your mine to explore the platform, or log in to continue.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn primary lg" href="signup.html">Register your mine</a><a class="btn ghost lg" href="login.html">Log in</a></div>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="index.html" style="font-size:17px"><div class="logo" style="width:34px;height:34px;font-size:18px;border-radius:10px">M</div>Mine-to-Market</a>
+  <div class="fl"><a href="#mission">About</a><a href="#software">Software</a><a href="#roadmap">Roadmap</a><a href="login.html">Log in</a><a href="mailto:Kgapanemoenzi@gmail.com">Contact</a></div>
+  <div>&copy; 2026 Mine-to-Market &middot; Mpumalanga, South Africa</div>
+</div></footer>
+<script>
+(function () { var n = document.getElementById('nav'); function f() { n.classList.toggle('solid', window.scrollY > 40); } f(); window.addEventListener('scroll', f, { passive: true }); })();
+</script>
+</body>
+</html>
