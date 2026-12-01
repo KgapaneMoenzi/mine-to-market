@@ -127,8 +127,16 @@ svg.map{width:100%;height:auto;display:block;background:#f1f5fb;border:1px solid
  .kpi .s{max-width:100%}.kpi .spark{display:none}
 }
 
-/* Keep the sidebar's Log out button visible on short screens */
+/* Sidebar on short screens: no truck picture, no overlap, Log out stays visible */
 aside{overflow-y:auto}
 aside::-webkit-scrollbar{width:0}
-@media (max-height:900px){ .side-art{display:none} .sys{margin-bottom:0} }
-@media (max-height:760px){ aside{gap:10px} }
+@media (max-height:900px){
+  .side-art{display:none}
+  .sys{margin-top:0}
+  aside{gap:12px;padding-top:18px}
+  nav a{padding-top:9px;padding-bottom:9px}
+}
+@media (max-height:780px){
+  .sys{display:none}
+  aside{gap:8px}
+}
