@@ -215,47 +215,97 @@
       draw();
     },
 
-    trips: function () {
-      var S = D.site, state = { i: 0 };
-      var pts = [[S.plant.lat, S.plant.lon], [S.weighbridge.lat, S.weighbridge.lon]].concat(S.pits.map(function (p) { return [p.lat, p.lon]; }));
-      D.trips.forEach(function (t) { t.pings.forEach(function (p) { pts.push([p.lat, p.lon]); }); });
-      var minLat = Math.min.apply(null, pts.map(function (p) { return p[0]; })), maxLat = Math.max.apply(null, pts.map(function (p) { return p[0]; }));
-      var minLon = Math.min.apply(null, pts.map(function (p) { return p[1]; })), maxLon = Math.max.apply(null, pts.map(function (p) { return p[1]; }));
-      var cosl = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180), W = 720, pad = 50;
-      var spanX = (maxLon - minLon) * cosl, spanY = maxLat - minLat, scale = (W - 2 * pad) / spanX, H = spanY * scale + 2 * pad;
-      function X(lon) { return pad + (lon - minLon) * cosl * scale; }
-      function Y(lat) { return pad + (maxLat - lat) * scale; }
-      var rpx = S.plant.radius_km / 111.19 * scale;
+        trips: function () {
+      var S = D.site, state = { i: 0, map: null, trip: null };
+      var traced = D.trips.map(function (t) {
+        var d = 0, p = t.pings;
+        for (var k = 1; k < p.length; k++) d += km(p[k - 1].lat, p[k - 1].lon, p[k].lat, p[k].lon);
+        var mins = p.length > 1 ? (new Date(p[p.length - 1].t.replace(' ', 'T')) - new Date(p[0].t.replace(' ', 'T'))) / 60000 : 0;
+        return { km: d, mins: mins };
+      });
+      var totKm = traced.reduce(function (s, x) { return s + x.km; }, 0);
+      var avgMin = traced.length ? traced.reduce(function (s, x) { return s + x.mins; }, 0) / traced.length : 0;
+      var reachedN = D.loads.filter(function (l) { return l.reached; }).length;
+      var notN = D.loads.length - reachedN;
+      var pct = D.loads.length ? reachedN / D.loads.length * 100 : 0;
+      function loadOf(id) { return D.loads.filter(function (x) { return x.id === id; })[0] || {}; }
+      function hm(m) { return Math.floor(m / 60) + 'h ' + ('0' + Math.round(m % 60)).slice(-2) + ' min'; }
 
-      function draw() {
-        var t = D.trips[state.i], l = D.loads.filter(function (x) { return x.id === t.load; })[0], arrived = l.reached;
-        var line = t.pings.map(function (p) { return X(p.lon).toFixed(1) + ',' + Y(p.lat).toFixed(1); }).join(' ');
-        var svg = '<svg class="map" viewBox="0 0 ' + W + ' ' + H.toFixed(0) + '" role="img" aria-label="Map of GPS pings for load ' + esc(t.load) + '">' +
-          '<circle cx="' + X(S.plant.lon).toFixed(1) + '" cy="' + Y(S.plant.lat).toFixed(1) + '" r="' + rpx.toFixed(1) + '" fill="#e4ebf7" stroke="#8ea0c4" stroke-width="1.5"/>' +
-          '<text x="' + (X(S.plant.lon) - rpx - 8).toFixed(1) + '" y="' + (Y(S.plant.lat) - 14).toFixed(1) + '" font-size="13" font-weight="600" fill="#1c1d1f" text-anchor="end">Plant (0.5 km geofence)</text>' +
-          '<rect x="' + (X(S.weighbridge.lon) - 7).toFixed(1) + '" y="' + (Y(S.weighbridge.lat) - 7).toFixed(1) + '" width="14" height="14" fill="#0f1b36"/><text x="' + (X(S.weighbridge.lon) + 12).toFixed(1) + '" y="' + (Y(S.weighbridge.lat) + 4).toFixed(1) + '" font-size="13" font-weight="600">Weighbridge</text>' +
-          S.pits.map(function (p) { return '<rect x="' + (X(p.lon) - 6).toFixed(1) + '" y="' + (Y(p.lat) - 6).toFixed(1) + '" width="12" height="12" fill="#8ea0c4"/><text x="' + (X(p.lon) + 10).toFixed(1) + '" y="' + (Y(p.lat) + 4).toFixed(1) + '" font-size="12" fill="#3c4043">' + esc(p.name) + '</text>'; }).join('') +
-          '<polyline points="' + line + '" fill="none" stroke="#f27b0c" stroke-width="3" stroke-linejoin="round"/>' +
-          t.pings.map(function (p) { return '<circle cx="' + X(p.lon).toFixed(1) + '" cy="' + Y(p.lat).toFixed(1) + '" r="4" fill="#f27b0c"/>'; }).join('') +
-          (t.pings.length ? '<circle cx="' + X(t.pings[t.pings.length - 1].lon).toFixed(1) + '" cy="' + Y(t.pings[t.pings.length - 1].lat).toFixed(1) + '" r="10" fill="none" stroke="' + (arrived ? '#16a34a' : '#dc2626') + '" stroke-width="3"/>' : '') +
-          '<text x="14" y="' + (H - 14).toFixed(0) + '" font-size="12" fill="#5f6368">Schematic, not to scale. Each dot is one GPS ping; the ring marks the last ping.</text></svg>';
-        document.getElementById('map').innerHTML = svg;
-        document.getElementById('info').innerHTML = '<h2>Trip result</h2><div style="margin:8px 0 12px">' + (arrived ? '<span class="pill good">Arrived at plant</span>' : '<span class="pill high">Did not reach the plant</span>') + '</div>' +
-          '<div class="box">' + (arrived ? 'The last GPS ping is within the plant geofence and a plant receipt exists.' : 'The last GPS ping is <b>' + fmt(l.km, 1) + ' km</b> from the plant and there is no plant receipt for this load.') + '</div>' +
-          '<div class="grid4" style="margin-top:14px;grid-template-columns:1fr 1fr"><div class="box"><div class="sub">Load</div><b style="font-size:18px">' + fmt(l.wb, 1) + ' t</b></div><div class="box"><div class="sub">Truck</div><b style="font-size:18px">' + esc(l.plate) + '</b></div></div>' +
-          '<h3 style="margin:18px 0 10px;font-size:13px">GPS pings</h3>' + t.pings.map(function (p, idx) {
-            var d = km(p.lat, p.lon, S.plant.lat, S.plant.lon);
-            return '<div class="tl"><div class="dot ' + (idx === t.pings.length - 1 ? (arrived ? 'ok' : 'bad') : '') + '"></div><div class="t">' + esc(p.t.slice(11)) + '</div><div class="r">' + fmt(d, 1) + ' km</div></div>';
-          }).join('');
+      function loadLeaflet(cb) {
+        if (window.L) return cb();
+        var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+        var js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; js.onload = cb;
+        js.onerror = function () { document.getElementById('lmap').innerHTML = '<div class="note" style="padding:20px">The map could not load. Check your internet connection and refresh.</div>'; };
+        document.head.appendChild(js);
       }
-      layout(head('Trips and geofences', 'Trips rebuilt from GPS pings, checked against the plant geofence') +
-        '<div class="row" style="align-items:flex-end"><div style="flex:1 1 320px"><label for="trip">Trip</label><select id="trip" style="width:100%">' +
-        D.trips.map(function (t, i) { var l = D.loads.filter(function (x) { return x.id === t.load; })[0]; return '<option value="' + i + '">' + esc(t.load) + ' &middot; ' + esc(l.plate) + (l.reached ? ' (arrived)' : ' (did not arrive)') + '</option>'; }).join('') + '</select></div></div>' +
-        '<div class="row"><section class="card" style="flex:3 1 520px" id="map"></section><section class="card" style="flex:2 1 320px" id="info"></section></div>');
-      document.getElementById('trip').onchange = function (e) { state.i = +e.target.value; draw(); };
-      draw();
-    },
 
+      function drawTrip() {
+        var t = D.trips[state.i], l = loadOf(t.load), arrived = !!l.reached;
+        var pathKm = traced[state.i].km, mins = traced[state.i].mins;
+        if (state.map) {
+          if (state.trip) state.map.removeLayer(state.trip);
+          var g = L.featureGroup(), ll = t.pings.map(function (p) { return [p.lat, p.lon]; });
+          if (ll.length) {
+            L.polyline(ll, { color: '#f27b0c', weight: 4, opacity: .95 }).addTo(g);
+            t.pings.forEach(function (p) { L.circleMarker([p.lat, p.lon], { radius: 4, color: '#f27b0c', fillColor: '#fff', fillOpacity: 1, weight: 2 }).bindTooltip(p.t.slice(11)).addTo(g); });
+            var last = ll[ll.length - 1];
+            L.circleMarker(last, { radius: 11, color: arrived ? '#16a34a' : '#dc2626', fillColor: arrived ? '#16a34a' : '#dc2626', fillOpacity: .25, weight: 3 }).bindTooltip(arrived ? 'Last ping: inside plant geofence' : 'Last ping: ' + fmt(l.km, 1) + ' km from plant').addTo(g);
+          }
+          g.addTo(state.map); state.trip = g;
+          var all = L.featureGroup([g, state.fixed]); state.map.fitBounds(all.getBounds().pad(0.15));
+        }
+        document.getElementById('info').innerHTML =
+          '<div class="head"><h2>' + IC.pin + 'Trip result</h2>' + (arrived ? '<span class="pill good">Within geofence</span>' : '<span class="pill high">Outside geofence</span>') + '</div>' +
+          '<div class="tripbanner ' + (arrived ? 'ok' : 'bad') + '"><div class="tick">' + (arrived ? '&#10003;' : '!') + '</div><div><b>' + (arrived ? 'Trip completed' : 'Truck did not reach the plant') + '</b><br><span>' +
+          (arrived ? 'Last GPS ping is inside the plant geofence and a receipt exists.' : 'Last GPS ping is ' + fmt(l.km, 1) + ' km from the plant and there is no plant receipt.') + '</span></div></div>' +
+          '<div class="tgrid">' +
+          '<div class="tbox"><small>Load ID</small><b>' + esc(l.id) + '</b></div><div class="tbox"><small>Truck</small><b>' + esc(l.plate) + '</b></div><div class="tbox"><small>Load</small><b>' + fmt(l.wb, 1) + ' t</b></div>' +
+          '<div class="tbox"><small>From</small><b>' + esc(l.pit || 'Pit') + '</b></div><div class="tbox"><small>To</small><b>Plant</b></div><div class="tbox"><small>Weighed</small><b>' + esc((l.at || '').slice(11, 16)) + '</b></div>' +
+          '<div class="tbox"><small>Traced distance</small><b>' + fmt(pathKm, 1) + ' km</b></div><div class="tbox"><small>Traced time</small><b>' + hm(mins) + '</b></div><div class="tbox"><small>GPS pings</small><b>' + t.pings.length + '</b></div></div>';
+        var rows = document.querySelectorAll('#recent tr[data-i]');
+        for (var r = 0; r < rows.length; r++) rows[r].classList.toggle('sel', +rows[r].getAttribute('data-i') === state.i);
+        document.getElementById('trip').value = state.i;
+      }
+
+      function initMap() {
+        state.map = L.map('lmap', { scrollWheelZoom: false });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(state.map);
+        var f = L.featureGroup();
+        L.circle([S.plant.lat, S.plant.lon], { radius: S.plant.radius_km * 1000, color: '#7c3aed', fillColor: '#7c3aed', fillOpacity: .18, weight: 2 }).addTo(f);
+        L.circleMarker([S.plant.lat, S.plant.lon], { radius: 7, color: '#7c3aed', fillColor: '#7c3aed', fillOpacity: 1 }).bindTooltip('Plant (' + S.plant.radius_km + ' km geofence)', { permanent: true, direction: 'top' }).addTo(f);
+        L.circleMarker([S.weighbridge.lat, S.weighbridge.lon], { radius: 7, color: '#dc2626', fillColor: '#dc2626', fillOpacity: 1 }).bindTooltip('Weighbridge', { permanent: true, direction: 'top' }).addTo(f);
+        S.pits.forEach(function (p) { L.circleMarker([p.lat, p.lon], { radius: 6, color: '#16a34a', fillColor: '#16a34a', fillOpacity: 1 }).bindTooltip(p.name, { permanent: true, direction: 'top' }).addTo(f); });
+        f.addTo(state.map); state.fixed = f;
+        drawTrip();
+        setTimeout(function () { state.map.invalidateSize(); drawTrip(); }, 250);
+      }
+
+      var circ = 2 * Math.PI * 62, okLen = circ * pct / 100;
+      layout(head('Trips and Geofences', 'Track truck movements, verify routes and monitor geofence compliance') +
+        '<div class="grid4">' +
+        kpi('Loads Tracked', fmt(D.loads.length, 0), 'Weighbridge loads in this period', '', 'blue', 'truck') +
+        kpi('Geofence Compliance', fmt(pct, 1) + '%', fmt(reachedN, 0) + ' of ' + fmt(D.loads.length, 0) + ' loads reached the plant', pct < 98 ? 'bad' : 'ok', 'green', 'pin') +
+        kpi('Distance Traced', fmt(totKm, 1) + ' km', 'Across ' + traced.length + ' traced trips', '', 'orange', 'trend') +
+        kpi('Avg Traced Trip', hm(avgMin), 'Weighbridge to last ping', '', 'purple', 'cal') + '</div>' +
+        '<div class="row"><section class="card" style="flex:3 1 560px"><div class="head"><div><h2>' + IC.pin + 'Live Trips &amp; Geofence Monitor</h2><div class="note" style="margin:0">Real map, GPS pings from the pipeline. Data is synthetic.</div></div>' +
+        '<select id="trip" aria-label="Choose a trip">' + D.trips.map(function (t, i) { var l = loadOf(t.load); return '<option value="' + i + '">' + esc(t.load) + ' · ' + esc(l.plate) + (l.reached ? ' (arrived)' : ' (did not arrive)') + '</option>'; }).join('') + '</select></div>' +
+        '<div id="lmap" class="lmap"></div>' +
+        '<div class="mlegend"><span><i style="background:#16a34a"></i>Pit</span><span><i style="background:#dc2626"></i>Weighbridge</span><span><i style="background:#7c3aed"></i>Plant geofence</span><span><i style="background:#f27b0c"></i>GPS route</span></div></section>' +
+        '<section class="card" style="flex:2 1 320px" id="info"></section></div>' +
+        '<div class="row"><section class="card" style="flex:1 1 320px"><div class="head"><h2>' + IC.donut + 'Geofence Performance</h2></div>' +
+        '<div class="donutrow"><svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Share of loads that reached the plant"><circle cx="90" cy="90" r="62" fill="none" stroke="#fde2de" stroke-width="28"/>' +
+        '<circle cx="90" cy="90" r="62" fill="none" stroke="#16a34a" stroke-width="28" stroke-dasharray="' + okLen.toFixed(2) + ' ' + (circ - okLen).toFixed(2) + '" transform="rotate(-90 90 90)"/>' +
+        '<text x="90" y="88" text-anchor="middle" style="font:800 26px Inter,sans-serif;fill:#10204a">' + fmt(pct, 1) + '%</text><text x="90" y="107" text-anchor="middle" style="font:500 11.5px Inter,sans-serif;fill:#51628a">Compliant</text></svg>' +
+        '<div class="lg"><div><i style="background:#16a34a"></i>Reached plant<b>' + fmt(reachedN, 0) + '</b></div><div><i style="background:#f87171"></i>Did not reach<b>' + fmt(notN, 0) + '</b></div></div></div></section>' +
+        '<section class="card" style="flex:2 1 460px"><div class="head"><h2>' + IC.truck + 'Traced Trips</h2></div><table id="recent"><thead><tr><th>Load</th><th>Truck</th><th>Weighed</th><th>Load</th><th>Status</th></tr></thead><tbody>' +
+        D.trips.map(function (t, i) { var l = loadOf(t.load); return '<tr data-i="' + i + '" style="cursor:pointer"><td>' + esc(l.id) + '</td><td><b>' + esc(l.plate) + '</b></td><td>' + esc((l.at || '').slice(5, 16)) + '</td><td>' + fmt(l.wb, 1) + ' t</td><td>' + (l.reached ? '<span class="pill good">Completed</span>' : '<span class="pill high">Not arrived</span>') + '</td></tr>'; }).join('') +
+        '</tbody></table></section></div>');
+
+      document.getElementById('trip').onchange = function (e) { state.i = +e.target.value; drawTrip(); };
+      document.querySelectorAll('#recent tr[data-i]').forEach(function (tr) { tr.onclick = function () { state.i = +tr.getAttribute('data-i'); drawTrip(); }; });
+      drawTrip();
+      loadLeaflet(initMap);
+    },
     pipeline: function () {
       var q = D.quality, P = D.pipeline;
       var noRec = D.loads.filter(function (l) { return !l.has_receipt; }).length;

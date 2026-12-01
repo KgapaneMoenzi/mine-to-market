@@ -140,3 +140,18 @@ aside::-webkit-scrollbar{width:0}
   .sys{display:none}
   aside{gap:8px}
 }
+
+/* Trips and Geofences page */
+.lmap{height:430px;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-top:6px;z-index:0}
+.mlegend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.mlegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tripbanner{display:flex;gap:14px;align-items:center;border-radius:16px;padding:16px;margin:12px 0}
+.tripbanner.ok{background:#e3f6ec}.tripbanner.bad{background:#fde7e4}
+.tripbanner .tick{flex:0 0 44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800}
+.tripbanner.ok .tick{background:#16a34a}.tripbanner.bad .tick{background:#dc2626}
+.tripbanner span{font-size:13px;color:var(--muted)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tbox{background:#f4f8fe;border-radius:12px;padding:10px 12px}
+.tbox small{display:block;font-size:11.5px;color:var(--muted)}.tbox b{font-size:15px}
+#recent tr.sel td{background:#eef4ff}
+.leaflet-container{font-family:'Inter',sans-serif}
