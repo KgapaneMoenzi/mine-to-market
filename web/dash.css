@@ -155,3 +155,10 @@ aside::-webkit-scrollbar{width:0}
 .tbox small{display:block;font-size:11.5px;color:var(--muted)}.tbox b{font-size:15px}
 #recent tr.sel td{background:#eef4ff}
 .leaflet-container{font-family:'Inter',sans-serif}
+
+/* Daily report buttons */
+.rbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.rbtn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 16px;border-radius:12px;border:0;background:#fff;color:#10204a;font:700 13.5px Inter,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 16px rgba(40,70,130,.15)}
+.rbtn.wa{background:#25d366;color:#fff}
+.rbtn:hover{filter:brightness(.96)}
+.rback{display:block;text-align:center;margin-top:14px;font-size:13px;color:#51628a;text-decoration:none}

@@ -215,7 +215,7 @@
       draw();
     },
 
-        trips: function () {
+    trips: function () {
       var S = D.site, state = { i: 0, map: null, trip: null };
       var traced = D.trips.map(function (t) {
         var d = 0, p = t.pings;
@@ -366,7 +366,21 @@
         [['Loads weighed', fmt(d.loads, 0)], ['Weighbridge', fmt(d.weighbridge_t) + ' t'], ['Received at plant', fmt(d.plant_t) + ' t'], ['Variance', fmt(d.variance_t) + ' t (' + fmt(d.variance_pct, 2) + '%)'], ['Loads without receipt', fmt(d.no_receipt, 0)], ['Exceptions', fmt(r.exceptions_that_day, 0)]]
           .map(function (x) { return '<div class="kv"><span>' + x[0] + '</span><b style="display:inline">' + x[1] + '</b></div>'; }).join('') + '</div>' +
         (r.top ? '<div class="bubble"><b>Top exception</b>' + esc(r.top.plate) + ': ' + esc(label(r.top.type)) + ' (' + esc(r.top.detail) + ').</div>' : '<div class="bubble">No exceptions on this day.</div>') +
-        '<div class="sub" style="text-align:center;margin-top:8px">Layout preview. Sending by WhatsApp is not built yet.</div></div></div>';
+        '<div class="rbar"><a class="rbtn wa" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="rbtn" id="copy" type="button">Copy message</button><a class="rbtn" id="mail">Email it</a></div>' +
+        '<div class="sub" style="text-align:center;margin-top:10px">Opens WhatsApp with this summary ready to send. Automatic daily sending is planned.</div>' +
+        '<a href="overview.html" class="rback">&larr; Back to dashboard</a></div></div>';
+      var site = D.meta.site_name.replace(' (synthetic data)', '');
+      var msg = ['Mine-to-Market daily summary', site, d.weekday + ' ' + d.date, '',
+        'Loads weighed: ' + fmt(d.loads, 0), 'Weighbridge: ' + fmt(d.weighbridge_t) + ' t', 'Received at plant: ' + fmt(d.plant_t) + ' t',
+        'Variance: ' + fmt(d.variance_t) + ' t (' + fmt(d.variance_pct, 2) + '%)', 'Loads without receipt: ' + fmt(d.no_receipt, 0),
+        'Exceptions: ' + fmt(r.exceptions_that_day, 0)]
+        .concat(r.top ? ['', 'Top exception: ' + r.top.plate + ', ' + label(r.top.type) + ' (' + r.top.detail + ')'] : ['', 'No exceptions on this day.']).join('\n');
+      document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      document.getElementById('mail').href = 'mailto:?subject=' + encodeURIComponent('Daily summary ' + d.date) + '&body=' + encodeURIComponent(msg);
+      document.getElementById('copy').onclick = function () {
+        var b = this;
+        (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Copy failed'; });
+      };
     }
   };
 
