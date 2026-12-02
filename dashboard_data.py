@@ -10,6 +10,8 @@ ANOMALY_INFO = {
     "under_declaring_truck": ("High",   "Trucks under-declaring"),
     "under_declared":        ("Medium", "Under-declared loads"),
     "fuel_anomaly":          ("Medium", "Fuel anomalies"),
+    "skimming_truck":        ("High",   "Trucks skimming small amounts"),
+    "fuel_siphoning":        ("Medium", "Possible fuel siphoning"),
 }
 SITE = {
     "plant": {"name": "Plant", "lat": -26.02, "lon": 29.20, "radius_km": 0.5},

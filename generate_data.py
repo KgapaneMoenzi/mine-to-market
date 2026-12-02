@@ -60,6 +60,8 @@ def main():
     ap.add_argument("--trucks", type=int, default=12)
     ap.add_argument("--out", default=os.path.join("data", "raw"))
     ap.add_argument("--start", default="2026-11-02")
+    ap.add_argument("--hard", action="store_true",
+                    help="harder mode: subtle skimming, mild fuel siphoning, noisier scales and honest glitches")
     args = ap.parse_args()
 
     rng = random.Random(args.seed)
@@ -86,6 +88,13 @@ def main():
     # Planted behaviours (chosen once so they are consistent and discoverable)
     under_declarer = rng.choice(trucks)["truck_id"]          # plant receives ~2 t less than weighbridge
     fuel_thief = rng.choice([t for t in trucks if t["truck_id"] != under_declarer])["truck_id"]  # +35% fuel
+
+    skimmer = siphoner = None
+    if args.hard:   # extra draws happen only in hard mode, so the default data does not change
+        others = [t["truck_id"] for t in trucks if t["truck_id"] not in (under_declarer, fuel_thief)]
+        skimmer = rng.choice(others)                                  # loses 0.3 to 0.7 t on most loads
+        siphoner = rng.choice([t for t in others if t != skimmer])    # burns about 12% more fuel per trip
+    plant_noise = 0.35 if args.hard else 0.2
 
     tickets, pings, receipts, answer = [], [], [], []
     fuel_by_day = {}
@@ -170,7 +179,13 @@ def main():
                 if lost:
                     answer.append((load_id, tno, "missing_trip", f"truck {tr['truck_id']} stopped off route, no plant receipt"))
                 else:
-                    plant_t = net_wb + rng.gauss(0, 0.2)
+                    plant_t = net_wb + rng.gauss(0, plant_noise)
+                    if args.hard and tr["truck_id"] == skimmer and rng.random() < 0.85:
+                        plant_t = net_wb - rng.uniform(0.3, 0.7)
+                    elif args.hard and tr["truck_id"] not in (under_declarer, skimmer) and rng.random() < 0.015:
+                        # honest scale glitch: looks like theft but is just measurement error (a decoy)
+                        plant_t = net_wb - rng.uniform(1.1, 1.7)
+                        answer.append((load_id, tno, "scale_glitch", f"decoy: plant scale read {round(plant_t, 2)} t vs weighbridge {net_wb} t"))
                     if tr["truck_id"] == under_declarer and rng.random() < 0.6:
                         plant_t = net_wb - rng.uniform(1.6, 2.4)
                         answer.append((load_id, tno, "under_declared", f"plant received {round(plant_t, 2)} t vs weighbridge {net_wb} t"))
@@ -183,6 +198,8 @@ def main():
                 base_l = rng.gauss(95, 6)
                 if tr["truck_id"] == fuel_thief:
                     base_l *= 1.35
+                elif args.hard and tr["truck_id"] == siphoner:
+                    base_l *= 1.12
                 litres_today += base_l
                 t0 = arrive + timedelta(minutes=rng.randint(30, 50))
 
@@ -193,6 +210,9 @@ def main():
     for (tid, dte), (litres, trips) in sorted(fuel_by_day.items()):
         fuel_rows.append({"truck_id": tid, "date": dte.isoformat(), "litres": litres, "trips_logged": trips})
     answer.append(("", "", "fuel_anomaly", f"truck {fuel_thief} uses about 35% more fuel per trip than the fleet"))
+    if args.hard:
+        answer.append(("", "", "fuel_siphoning", f"truck {siphoner} uses about 12% more fuel per trip than the fleet"))
+        answer.append(("", "", "skimming_truck", f"truck {skimmer} receives about 0.5 t less at the plant on most trips"))
     answer.append(("", "", "under_declaring_truck", f"truck {under_declarer} receives about 2 t less at the plant on most trips"))
 
     def write(name, rows, fields):
